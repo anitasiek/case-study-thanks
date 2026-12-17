@@ -83,6 +83,32 @@
   .signoff .sig{font-family:var(--serif);font-size:2rem;line-height:1;margin-top:6px}
   .signoff .cta{margin-top:24px}
 
+  /* ---------- Client videos + words ---------- */
+  .clients{background:var(--lime);padding:70px 0 80px;text-align:center}
+  .clients .h-serif,.words .h-serif{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.2rem);line-height:1.05}
+  .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 28px;max-width:900px;margin:40px auto 48px;text-align:left}
+  .vid-ratio{position:relative;padding:56.25% 0 0 0;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(60,40,0,.18)}
+  .vid-ratio iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .vid figcaption{font-size:1.08rem;line-height:1.45;margin-top:12px}
+  .words{background:var(--lilac);padding:70px 0 80px;text-align:center}
+  .words-intro{font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.45;max-width:760px;margin:18px auto 0;text-align:left}
+  .masonry{columns:3;column-gap:14px;max-width:900px;margin:36px auto 48px;text-align:left}
+  .shot{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:var(--white);border-radius:6px;overflow:hidden;cursor:zoom-in;break-inside:avoid;
+        box-shadow:0 4px 12px rgba(80,30,90,.12);transition:transform .15s ease}
+  .shot:hover{transform:translateY(-2px)}
+  .shot img{display:block;width:100%;height:auto;min-height:60px}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(40,8,6,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lightbox[hidden]{display:none}
+  .lightbox img{max-width:min(92vw,720px);max-height:90vh;width:auto;height:auto;border-radius:8px;background:var(--white)}
+  .lb-close{position:absolute;top:14px;right:18px;background:none;border:0;color:var(--white);font-size:2.6rem;line-height:1;cursor:pointer}
+  @media (max-width:760px){
+    .clients,.words{padding:52px 0 58px}
+    .vgrid{grid-template-columns:1fr;gap:28px;margin:30px auto 36px}
+    .masonry{columns:2;column-gap:10px;margin:28px auto 36px}
+    .shot{margin-bottom:10px}
+    .clients .btn,.words .btn{font-size:1.05rem;padding-left:16px;padding-right:16px}
+  }
+
   footer{background:var(--maroon-dark);color:var(--cream);text-align:center;font-size:.8rem;padding:22px 24px}
   footer a{color:var(--lime)}
 
@@ -169,9 +195,9 @@
     </div>
 
     <div class="cal-wrap reveal">
-      <div class="calendly-inline-widget" data-resize="true" data-url="https://calendly.com/louise-wordfettigroup/the-uplevel-1-1-scale-session?hide_gdpr_banner=1&background_color=ffffff&text_color=6a1610&primary_color=6a1610"></div>
+      <div class="calendly-inline-widget" id="calendly-embed"></div>
     </div>
-    <p class="cal-fallback">Calendar not loading? <a href="https://calendly.com/louise-wordfettigroup/the-uplevel-1-1-scale-session?hide_gdpr_banner=1&background_color=ffffff&text_color=6a1610&primary_color=6a1610" target="_blank" rel="noopener">Book your Scale Session here</a>.</p>
+    <p class="cal-fallback">Calendar not loading? <a class="js-cal-link" href="https://calendly.com/louise-wordfettigroup/the-uplevel-1-1-scale-session" target="_blank" rel="noopener">Book your Scale Session here</a>.</p>
 
     <h3 class="pillars-head">What we'll cover</h3>
     <div class="pillars reveal">
@@ -182,6 +208,76 @@
 
   </div>
 </section>
+
+<!-- ======= CLIENT VIDEOS ======= -->
+<section class="clients">
+  <div class="wrap">
+    <h2 class="h-serif reveal">What our clients say</h2>
+    <div class="vgrid">
+        <figure class="vid">
+          <div class="vid-ratio"><iframe src="https://www.loom.com/embed/4a90b1e790614a3a8ddcc8845a248c4e?hideEmbedTopBar=true&hide_title=true&hide_owner=true&hide_share=true" loading="lazy" frameborder="0" allowfullscreen allow="fullscreen" title="Amanda went from yoyo cashflow to $100K cash months"></iframe></div>
+          <figcaption>Amanda went from yoyo cashflow to $100K cash months</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-ratio"><iframe src="https://www.loom.com/embed/4b54f8cda99943a988ea5c938a1b67da?hideEmbedTopBar=true&hide_title=true&hide_owner=true&hide_share=true" loading="lazy" frameborder="0" allowfullscreen allow="fullscreen" title="Harriet, an interior architect, x2 her revenue in 8 weeks"></iframe></div>
+          <figcaption>Harriet, an interior architect, x2 her revenue in 8 weeks</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-ratio"><iframe src="https://www.loom.com/embed/fea2664df0f241f497328d3b793dddcc?hideEmbedTopBar=true&hide_title=true&hide_owner=true&hide_share=true" loading="lazy" frameborder="0" allowfullscreen allow="fullscreen" title="Claire, a consultant x3 her revenue and reached her highest revenue month within the 1st month of joining Uplevel"></iframe></div>
+          <figcaption>Claire, a consultant x3 her revenue and reached her highest revenue month within the 1st month of joining Uplevel</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-ratio"><iframe src="https://www.loom.com/embed/5cc4aeffd4374cfba7585a8768655ce1?hideEmbedTopBar=true&hide_title=true&hide_owner=true&hide_share=true" loading="lazy" frameborder="0" allowfullscreen allow="fullscreen" title="Tam x2 her members and has increased her MRR by 40% since The Uplevel"></iframe></div>
+          <figcaption>Tam x2 her members and has increased her MRR by 40% since The Uplevel</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-ratio"><iframe src="https://www.loom.com/embed/f2cb1d54b75c4a4d8b91bd7f59ef4ef0?hideEmbedTopBar=true&hide_title=true&hide_owner=true&hide_share=true" loading="lazy" frameborder="0" allowfullscreen allow="fullscreen" title="Rach x3 the students + intake in her launch since joining The Uplevel"></iframe></div>
+          <figcaption>Rach x3 the students + intake in her launch since joining The Uplevel</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-ratio"><iframe src="https://www.loom.com/embed/18566d467deb410b84c284faae2ac8f2?hideEmbedTopBar=true&hide_title=true&hide_owner=true&hide_share=true" loading="lazy" frameborder="0" allowfullscreen allow="fullscreen" title="Flick, an SEO Strategist, went from 1 to 10 clients and x3 her revenue through The Uplevel"></iframe></div>
+          <figcaption>Flick, an SEO Strategist, went from 1 to 10 clients and x3 her revenue through The Uplevel</figcaption>
+        </figure>
+    </div>
+    <a class="btn" href="#book">Book Your Free Scale Session</a>
+  </div>
+</section>
+
+<!-- ======= CLIENT WORDS ======= -->
+<section class="words">
+  <div class="wrap">
+    <h2 class="h-serif reveal">Client words</h2>
+    <p class="words-intro reveal">Sure, I could tell you how much I LOVE The Uplevel and the killer results we've helped clients achieve, but hey, I'll let my clients do the talking:</p>
+    <div class="masonry">
+        <button type="button" class="shot" aria-label="Enlarge client message 1"><img src="https://framerusercontent.com/images/RF8zaVhlF0SXbrvgRIeQVbCelpA.jpg" alt="Client testimonial message 1" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 2"><img src="https://framerusercontent.com/images/haqWM2Xcy9OcuzgFVDWdAGP2nWI.png" alt="Client testimonial message 2" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 3"><img src="https://framerusercontent.com/images/lej92uOpawUIkGnaXU5h7clEUEg.png" alt="Client testimonial message 3" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 4"><img src="https://framerusercontent.com/images/hlhzZfOxIaCzTZMTOkQHH7234M.jpg" alt="Client testimonial message 4" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 5"><img src="https://framerusercontent.com/images/ASYu6SlwckZ0Rq6Eyfqt2wvJic.jpg" alt="Client testimonial message 5" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 6"><img src="https://framerusercontent.com/images/wStuIXFCDMww3bQ8Nba2C69RMAU.png" alt="Client testimonial message 6" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 7"><img src="https://framerusercontent.com/images/Sm1HgeAavHRO9YeJPH2qtXA0.jpg" alt="Client testimonial message 7" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 8"><img src="https://framerusercontent.com/images/gsk2U5cGUJAPEDOGA25pODAhClw.jpg" alt="Client testimonial message 8" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 9"><img src="https://framerusercontent.com/images/96aIte5yWVt8whThdcEUVbwPs.jpg" alt="Client testimonial message 9" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 10"><img src="https://framerusercontent.com/images/jgJpaUwwW2l0DkzRMMKWYzhNGBs.png" alt="Client testimonial message 10" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 11"><img src="https://framerusercontent.com/images/b4BcCjAE3nt1WPoej6CYvSp1LqQ.jpg" alt="Client testimonial message 11" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 12"><img src="https://framerusercontent.com/images/JvRJCJAuM06hm7gznt2emgwusrY.jpg" alt="Client testimonial message 12" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 13"><img src="https://framerusercontent.com/images/yWhYwz9uy0WIgd6ptd6nhhkGVo.jpg" alt="Client testimonial message 13" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 14"><img src="https://framerusercontent.com/images/wv6AX7F9i27P87nL0px6QSSeR8c.jpg" alt="Client testimonial message 14" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 15"><img src="https://framerusercontent.com/images/7ijUC7CRPbgO6W3AiJvP6KTsrI.jpg" alt="Client testimonial message 15" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 16"><img src="https://framerusercontent.com/images/4l0BDSmC2Sphx8i5cNnZsd1BEI.jpg" alt="Client testimonial message 16" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 17"><img src="https://framerusercontent.com/images/5GFXZDyBKnr48CKM0WGgVU7x0.jpg" alt="Client testimonial message 17" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 18"><img src="https://framerusercontent.com/images/ll3JkCU3OUWWsb511D4wShjglrQ.jpg" alt="Client testimonial message 18" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 19"><img src="https://framerusercontent.com/images/LZK1TkoRSw8pRBdYMyyEVzz5wv0.jpg" alt="Client testimonial message 19" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 20"><img src="https://framerusercontent.com/images/3H4h5LBKRzDDyRO6GT0HFd8gY.jpg" alt="Client testimonial message 20" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 21"><img src="https://framerusercontent.com/images/7kXR6lZ6fC9rBE3vyT8ELPMic.png" alt="Client testimonial message 21" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 22"><img src="https://framerusercontent.com/images/6e7W5daD0Dn2fmulTsvMMjWPxU.jpg" alt="Client testimonial message 22" loading="lazy" decoding="async"></button>
+        <button type="button" class="shot" aria-label="Enlarge client message 23"><img src="https://framerusercontent.com/images/29bNzU1obirqaUiqiIeBKPZkvzc.png" alt="Client testimonial message 23" loading="lazy" decoding="async"></button>
+    </div>
+    <a class="btn" href="#book">Book Your Free Scale Session</a>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged client message" hidden><button type="button" class="lb-close" aria-label="Close">&times;</button><img alt=""></div>
 
 <!-- ======= SIGN-OFF ======= -->
 <section class="signoff">
@@ -203,7 +299,7 @@
   © <span id="yr">2026</span> Anita Siek. All rights reserved. · <a href="https://anitasiek.com">anitasiek.com</a>
 </footer>
 
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script id="calendly-js" src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script src="https://player.vimeo.com/api/player.js"></script>
 <script>
   /* ====== SET YOUR SUPPORT EMAIL HERE ====== */
@@ -215,8 +311,53 @@
   });
   document.getElementById('yr').textContent = new Date().getFullYear();
 
+  // ===== UTM tracking: send the visitor's source into the Calendly booking =====
+  const CALENDLY_URL = "https://calendly.com/louise-wordfettigroup/the-uplevel-1-1-scale-session?hide_gdpr_banner=1&background_color=ffffff&text_color=6a1610&primary_color=6a1610";
+  const UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  function readUtmCookie(){ const m=document.cookie.match(/(?:^|; )as_utm=([^;]*)/); try{ return m?JSON.parse(decodeURIComponent(m[1])):{}; }catch(e){ return {}; } }
+  const urlParams = new URLSearchParams(location.search);
+  let utm = {};
+  UTM_KEYS.forEach(k => { if (urlParams.get(k)) utm[k] = urlParams.get(k); });   // 1) UTMs on this page's own link
+  const original = readUtmCookie();                                                // 2) what they arrived at the case study page with
+  if (utm.utm_source === 'thrivecart' && original.utm_source) {
+    // Came via the ThriveCart purchase redirect: keep the ORIGINAL source (Instagram, ads, email...)
+    // and mark the booking as a buyer in utm_term
+    utm = Object.assign({}, original, { utm_term: 'thrivecart-purchase' });
+  } else if (!Object.keys(utm).length) {
+    utm = original;
+  }
+  if (!utm.utm_source) utm.utm_source = 'direct';                                 // 3) else mark as direct
+  if (!utm.utm_campaign) utm.utm_campaign = 'case-study';
+
+  // Backup link carries the UTMs too
+  const fallbackUrl = new URL(CALENDLY_URL);
+  Object.entries(utm).forEach(([k,v]) => fallbackUrl.searchParams.set(k,v));
+  document.querySelectorAll('.js-cal-link').forEach(a => a.href = fallbackUrl.toString());
+
+  function initCalendly(){
+    Calendly.initInlineWidget({
+      url: CALENDLY_URL,
+      parentElement: document.getElementById('calendly-embed'),
+      resize: true,
+      utm: { utmSource: utm.utm_source, utmMedium: utm.utm_medium, utmCampaign: utm.utm_campaign, utmContent: utm.utm_content, utmTerm: utm.utm_term }
+    });
+  }
+  if (window.Calendly) initCalendly(); else document.getElementById('calendly-js').addEventListener('load', initCalendly);
+
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+<script>
+  // Click a client message to enlarge it
+  (function(){
+    var lb=document.getElementById('lightbox'), big=lb.querySelector('img');
+    function close(){ lb.hidden=true; big.removeAttribute('src'); }
+    document.querySelectorAll('.shot').forEach(function(b){
+      b.addEventListener('click',function(){ big.src=b.querySelector('img').src; lb.hidden=false; });
+    });
+    lb.addEventListener('click',close);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  })();
 </script>
 </body>
 </html>
