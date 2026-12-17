@@ -353,5 +353,13 @@
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   })();
 </script>
+<script>
+/* Auto-fit the Calendly box to its content so visitors never have to scroll inside it */
+window.addEventListener('message',function(e){
+  if(!/calendly\.com$/.test((e.origin||'').replace(/^https?:\/\//,'').split(':')[0])||!e.data||e.data.event!=='calendly.page_height')return;
+  var h=parseInt(e.data.payload&&e.data.payload.height,10);if(!h||h<300)return;
+  var f=document.getElementById('calendly-embed');if(f)f.style.height=(h+10)+'px';
+});
+</script>
 </body>
 </html>
